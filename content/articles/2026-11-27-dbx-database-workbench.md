@@ -1,5 +1,5 @@
 ---
-title: DBX 實戰：100+ 資料庫、AI 助手與 MCP，輕量資料庫客戶端值得換嗎？
+title: DBX 實戰：100+ 資料庫、AI 助手與 MCP，站長力堆輕量DB客戶端
 summary: DBX 是以 Rust 與 Tauri 製作的輕量級資料庫客戶端，支援桌面版、Docker/Web、CLI 與 MCP。本文從安裝、第一個連線、AI Assistant、MCP 整合到安全限制，整理 DBX 能取代多少日常資料庫工具，以及哪些人適合嘗試。
 image: /images/articles/2026-11-27-dbx-database-workbench/cover.png
 pubDate: 2026-11-27 14:38
