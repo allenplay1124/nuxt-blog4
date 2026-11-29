@@ -14,7 +14,7 @@ tags:
     - 開源
 ---
 
-站長試過許多開源免費DB client，我之前試過 `DBeaver` 不過效能略差，而 `HeidiSQL` 只支援 Windows, 目前我找的解決方案就是 `DBX`, 除了基本 DB Client 功能，還有 AI Agent 功能。DBX 想解決的，就是把這些分散在不同工具裡的工作收斂成一個以 Rust 與 Tauri 製作的工作台。
+站長試過許多開源免費DB client，我之前試過 `DBeaver` 不過效能略差，而 `HeidiSQL` 只支援 Windows，`Beekeeper Studio` 和 `TablePlus` 則部份功能需要付費。 目前我找的解決方案就是 `DBX`, 除了基本 DB Client 功能，還有 AI Agent 功能。DBX 想解決的，就是把這些分散在不同工具裡的工作收斂成一個以 Rust 與 Tauri 製作的工作台。
 
 如果你只是偶爾查一下 MySQL，DBX 不一定比既有工具更值得換；但如果你同時維護 MySQL、PostgreSQL、Redis、MongoDB，又希望 AI Agent 能安全地讀 Schema、跑查詢、產生 SQL，DBX 的 MCP 與 AI 整合會很有吸引力。
 
