@@ -6,6 +6,9 @@ const SITE_URL = 'https://allenplay.net'
 const SITE_NAME = '艾玩不累格'
 const AUTHOR_NAME = '吳佳霖'
 
+const stringifyJsonLd = (value: unknown) =>
+  JSON.stringify(value).replace(/</g, '\\u003c')
+
 interface ArticleSchema {
   title: string
   description: string
@@ -96,19 +99,29 @@ const breadcrumbSchema = computed(() => {
     }))
   }
 })
-</script>
 
-<template>
-  <component :is="'script'" type="application/ld+json">
-    {{ JSON.stringify(websiteSchema) }}
-  </component>
-  <component :is="'script'" type="application/ld+json">
-    {{ JSON.stringify(organizationSchema) }}
-  </component>
-  <component v-if="articleSchema" :is="'script'" type="application/ld+json">
-    {{ JSON.stringify(articleSchema) }}
-  </component>
-  <component v-if="breadcrumbSchema" :is="'script'" type="application/ld+json">
-    {{ JSON.stringify(breadcrumbSchema) }}
-  </component>
-</template>
+useHead(() => ({
+  script: [
+    {
+      key: 'ld-website',
+      type: 'application/ld+json',
+      innerHTML: stringifyJsonLd(websiteSchema.value)
+    },
+    {
+      key: 'ld-organization',
+      type: 'application/ld+json',
+      innerHTML: stringifyJsonLd(organizationSchema.value)
+    },
+    ...(articleSchema.value ? [{
+      key: 'ld-article',
+      type: 'application/ld+json',
+      innerHTML: stringifyJsonLd(articleSchema.value)
+    }] : []),
+    ...(breadcrumbSchema.value ? [{
+      key: 'ld-breadcrumb',
+      type: 'application/ld+json',
+      innerHTML: stringifyJsonLd(breadcrumbSchema.value)
+    }] : [])
+  ]
+}))
+</script>
