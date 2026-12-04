@@ -7,6 +7,7 @@ const links = [
   { label: "關於我", to: "/about" },
   { label: "分類", to: "/categories" },
   { label: "標籤雲", to: "/tags" },
+  { label: "歸檔", to: "/archive" },
 ];
 
 const { data: articles } = await useAsyncData("search", () => {
